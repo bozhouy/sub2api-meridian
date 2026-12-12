@@ -1,7 +1,9 @@
-# Sub2API 0.2.27 + local request enhancements
+# Sub2API 0.2.28 + local request enhancements
 
-Base: Wei-Shaw/sub2api release v0.2.27, commit `4f41f253f4422753ce7ba16f7ad7ab5d0bdf05e5`.
-Meridian release: `0.2.27-meridian.1`.
+Base: Wei-Shaw/sub2api release v0.2.28, commit `aa5d53fe81509314f371d53e3b3aa6495ac88b00`.
+Meridian release: `0.2.28-meridian.1`.
+
+The upstream release adds composite cross-platform account pools and Ollama Cloud as a standalone platform. It also adds migration `243_ollama_cloud_channel_monitor_provider.sql`; Meridian includes the upstream migration and its tests.
 
 Administrator navigation follows Sub4API's original account workflow:
 - **账号管理 → 添加账号 / 编辑账号 → 请求时区** uses its searchable timezone field.
@@ -17,7 +19,7 @@ The temporary separate enhancement sidebar was removed; its old URL redirects to
   in Sub4API v1.1.11. Its README's statement about replacing current_date is broader than its actual code.
 - Existing Accept-Language headers on OpenAI HTTP and WebSocket requests are normalized to
   en-US,en;q=0.9. Missing headers stay absent. Per-account opt-out is available.
-  This is a Meridian feature. Sub4API v1.1.11 and upstream v0.2.27 preserve the
+  This is a Meridian feature. Sub4API v1.1.11 and upstream v0.2.28 preserve the
   forwarded language by default. The timezone setting preserves the search tool's
   country, region and city. It does not select a network exit or rewrite the
   upstream response's Content-Language. The round-trip test exercises both HTTP

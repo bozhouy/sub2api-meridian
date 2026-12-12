@@ -1,4 +1,4 @@
-FROM weishaw/sub2api:0.2.27@sha256:b3973da12968be216d3ff8215bb932b192a54908e90eeb2847ec9d9d5210ed97 AS assembly
+FROM weishaw/sub2api:0.2.28@sha256:411412a99dc35c75b3f6269d156f1ac4dcc9b3efe5a106bc3acbf747490dd04b AS assembly
 COPY --chown=1000:1000 sub2api /app/sub2api
 FROM scratch
 COPY --from=assembly / /
