@@ -1,7 +1,9 @@
-# Sub2API 0.2.28 + local request enhancements
+# Sub2API 0.2.29 + local request enhancements
 
-Base: Wei-Shaw/sub2api release v0.2.28, commit `aa5d53fe81509314f371d53e3b3aa6495ac88b00`.
-Meridian release: `0.2.28-meridian.1`.
+Base: Wei-Shaw/sub2api release v0.2.29, commit `b0d97176144fddc6e860a011bb43e10397650165`.
+Meridian release: `0.2.29-meridian.1`.
+
+The upstream release adds GPT-6.3 Astra support, OpenAI API-key service-tier billing controls, and independent 5h/7d automatic reset-card triggers. Meridian includes these upstream changes while retaining its request timezone, language-header normalization, and ModelTrace diagnostics.
 
 The upstream release adds composite cross-platform account pools and Ollama Cloud as a standalone platform. It also adds migration `243_ollama_cloud_channel_monitor_provider.sql`; Meridian includes the upstream migration and its tests.
 
@@ -19,7 +21,7 @@ The temporary separate enhancement sidebar was removed; its old URL redirects to
   in Sub4API v1.1.11. Its README's statement about replacing current_date is broader than its actual code.
 - Existing Accept-Language headers on OpenAI HTTP and WebSocket requests are normalized to
   en-US,en;q=0.9. Missing headers stay absent. Per-account opt-out is available.
-  This is a Meridian feature. Sub4API v1.1.11 and upstream v0.2.28 preserve the
+  This is a Meridian feature. Sub4API v1.1.11 and upstream v0.2.29 preserve the
   forwarded language by default. The timezone setting preserves the search tool's
   country, region and city. It does not select a network exit or rewrite the
   upstream response's Content-Language. The round-trip test exercises both HTTP
