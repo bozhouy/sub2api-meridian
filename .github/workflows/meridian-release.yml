@@ -41,12 +41,12 @@ jobs:
         run: |
           npm install --global pnpm@9.15.9
           pnpm install --frozen-lockfile
-          pnpm exec vitest run src/components/account/__tests__/CreateAccountModal.spec.ts src/components/account/__tests__/EditAccountModal.spec.ts src/components/account/__tests__/OpenAIRequestTimezoneField.spec.ts src/components/account/__tests__/OpenAIQuotaResetCell.spark_shadow.spec.ts src/components/account/__tests__/openaiServiceTierBilling.spec.ts src/components/admin/account/__tests__/CodexDiagnosticModal.spec.ts
+          pnpm exec vitest run src/components/account/__tests__/CreateAccountModal.spec.ts src/components/account/__tests__/EditAccountModal.spec.ts src/components/account/__tests__/OpenAIRequestTimezoneField.spec.ts src/components/account/__tests__/OpenAIQuotaResetCell.spark_shadow.spec.ts src/components/account/__tests__/openaiServiceTierBilling.spec.ts src/components/admin/account/__tests__/CodexDiagnosticModal.spec.ts src/components/common/__tests__/VersionBadge.restart.spec.ts src/stores/__tests__/auth.spec.ts src/views/admin/__tests__/UsageView.spec.ts
           pnpm run build
       - name: Test and build backend
         working-directory: backend
         run: |
-          go test -p 2 -count=1 ./internal/service ./internal/handler/admin ./migrations -run 'Test.*(RequestLocale|RequestEnvironment|RequestTimezone|RequestLanguage|ModelTrace|Diagnostic|MeridianVersion|ResetCredit|AutoReset|OllamaCloud.*Migration|GPT63|ServiceTier)'
+          go test -p 2 -count=1 ./internal/service ./internal/handler ./internal/handler/admin ./internal/pkg/claude ./internal/pkg/apicompat ./migrations -run 'Test.*(RequestLocale|RequestEnvironment|RequestTimezone|RequestLanguage|ModelTrace|Diagnostic|MeridianVersion|UpdateService|ResetCredit|AutoReset|OllamaCloud.*Migration|GPT63|ServiceTier|Claude56|MaxToolCalls|PlaceholderTools|CompositeMessagesNoAvailableAccounts)'
           mkdir -p ../image
           CGO_ENABLED=0 go build -tags embed -trimpath -ldflags "-s -w -X main.BuildType=docker -X main.Version=${RELEASE_TAG#v} -X main.Commit=$SOURCE_REV" -o ../image/sub2api ./cmd/server
       - name: Create and verify release image
